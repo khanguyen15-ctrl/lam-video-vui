@@ -50,7 +50,7 @@ function Copy-CoSaoLuu($nguon, $dich, $ten) {      # đã có file cùng tên th
 }
 foreach ($d in Get-ChildItem "$Goi\claude\skills" -Directory) {
     $dich = Join-Path $NhaClaude "skills\$($d.Name)"
-    if ($d.Name -eq "humanizer" -and (Test-Path $dich)) { Write-Host "  giữ humanizer đang có"; continue }
+    if ($d.Name -in "humanizer", "last30days" -and (Test-Path $dich)) { Write-Host "  giữ $($d.Name) đang có"; continue }
     Copy-CoSaoLuu $d.FullName $dich "skill-$($d.Name)"
 }
 Copy-CoSaoLuu "$Goi\claude\agents\art-director.md" (Join-Path $NhaClaude "agents\art-director.md") "art-director.md"

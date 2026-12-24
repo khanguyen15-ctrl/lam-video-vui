@@ -47,6 +47,13 @@ class T(unittest.TestCase):
         s.nap(mon(hoa_hong=0)); s.assertFalse(sp.duoc_de_xuat(sp.kho()["san_pham"][s.ma]))
         s.nap(mon(hoa_hong=12)); s.nap(mon()); s.assertTrue(sp.duoc_de_xuat(sp.kho()["san_pham"][s.ma]))
 
+    def test_y_tuong(s):
+        s.nap(mon()); ra = mock.Mock(returncode=0, stderr="", stdout='x\n{"results": [{"title": "ít", "engagement": {"views": 1}}, {"title": "nhiều", "engagement": {"views": 9}}], "source_status": {"tiktok": "ok"}}')
+        kt = s.g / "skills" / "last30days" / "scripts"; kt.mkdir(parents=True); (kt / "last30days.py").touch()
+        with mock.patch.dict(os.environ, CLAUDE_CONFIG_DIR=str(s.g), SCRAPECREATORS_API_KEY="x"), mock.patch.object(sp.subprocess, "run", return_value=ra) as g:
+            f, tt, ds = sp.y_tuong(s.ma, "chổi", "#choi", 180); s.assertEqual([x["title"] for x in ds], ["nhiều", "ít"]); s.assertTrue(f.exists()); s.assertIn("choi", g.call_args[0][0])
+            ra.returncode = 1; s.assertEqual(sp.main(["y-tuong", s.ma, "chổi"]), 1)
+
     def test_nap_sai_khong_ghi(s): s.assertEqual(s.nap(mon(), mon(gia="58k")), 1); s.assertFalse((s.g / "kho.json").exists())
 
     def test_ho_so_khong_ghi_de(s):
@@ -58,7 +65,9 @@ class T(unittest.TestCase):
         s.assertFalse((s.g / "ho-so" / f"{s.ma}.jpg").exists())
 
     def test_tim_khong_co_khoa(s):
-        with mock.patch.dict(os.environ): os.environ.pop("SCRAPECREATORS_API_KEY", None); s.assertEqual(sp.main(["tim"]), 1)
+        with mock.patch.dict(os.environ), mock.patch.object(Path, "home", return_value=s.g):
+            os.environ.pop("SCRAPECREATORS_API_KEY", None); s.assertEqual(sp.main(["tim"]), 1); d = s.g / ".config" / "last30days"; d.mkdir(parents=True)
+            (d / ".env").write_text("# SCRAPECREATORS_API_KEY=cu\nSCRAPECREATORS_API_KEY=moi123\n", encoding="utf-8"); s.assertEqual(sp.doc_khoa(), "moi123")
 
     def test_doc_ket_qua_tim(s):
         r = {"success": True, "products": [{"product_id": s.ma, "title": "Chổi", "product_price_info": {"sale_price_decimal": "58500"}, "sold_info": {"sold_count": 99}, "rate_info": {"score": 4.5}}]}

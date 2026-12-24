@@ -9,7 +9,7 @@ Gói này cài cho Claude Code trên máy Windows khác cách làm video vui ki�
 | 1. Ngách | Xem nhu cầu, mùa, rủi ro, chọn nhóm hàng | Chủ kênh chốt |
 | 2. Tìm sản phẩm | Gom món bán chạy, lọc, kiểm hoa hồng, chỉ đưa 2–4 món có hoa hồng kèm ý chuyện | Chủ kênh chọn |
 | 3. Link affiliate | Lấy link của món đã chọn. Chưa có link thì dừng | Chủ kênh lấy |
-| 4. Hồ sơ | Điểm mạnh có bằng chứng, nỗi lo người mua, cách dùng, câu không được nói | Claude |
+| 4. Hồ sơ | Điểm mạnh có bằng chứng, nỗi lo người mua, cách dùng, câu không được nói; xem video TikTok cùng loại bằng `last30days` để lấy ý | Claude |
 | 5. Lời và giọng | Tiểu phẩm 20–35 giây, bản nghe thử | **Duyệt 1** |
 | 6. Khung hình | Vẽ khung, báo số tín dụng | **Duyệt 2** |
 | 7. Clip, dựng, chấm hình | Bản câm phải đạt 80/100 mới ghép tiếng | Agent `art-director` |
@@ -30,7 +30,7 @@ Gói này cài cho Claude Code trên máy Windows khác cách làm video vui ki�
 
 Python, ffmpeg, Node, Codex CLI, giọng đọc, máy nghe, skill và agent do bộ cài lo.
 
-## Ba bước
+## Bốn bước
 
 1. Đăng nhập GitHub trên trình duyệt, mở trang repo này, bấm **Code → Download ZIP**, giải nén vào `C:\lam-video-vui`. Máy đã có Git và đã đăng nhập GitHub thì dùng lệnh:
 
@@ -42,7 +42,9 @@ Python, ffmpeg, Node, Codex CLI, giọng đọc, máy nghe, skill và agent do b
 
    > Đọc CAI-DAT-CHO-CLAUDE.md rồi cài đặt giúp tôi. Bước nào cần tôi đăng nhập thì dừng lại nói rõ.
 
-3. Cài xong, đóng lại, mở Claude Code ở `C:\VideoVui` và nói:
+3. Đăng nhập Chrome: TikTok Affiliate hoặc Shopee Affiliate của kênh, mở phần chọn sản phẩm có hiện % hoa hồng. Nhập khóa ScrapeCreators bằng `dat_khoa.ps1` (Claude chỉ lệnh, anh/chị tự dán khóa).
+
+4. Mở Claude Code mới ở `C:\VideoVui` và nói:
 
    > Tìm giúp tôi 3 sản phẩm để làm video vui
 
@@ -61,6 +63,6 @@ Lời kèm bản nghe thử, bảng khung hình kèm số tín dụng, rồi b�
 ## Gói này không có
 
 - Mật khẩu, khóa API, phiên đăng nhập. Máy mới đăng nhập bằng tài khoản của máy mới.
-- Khóa ScrapeCreators. Có khóa riêng thì tìm sản phẩm hàng loạt được, không có vẫn chạy bằng trình duyệt.
+- Khóa ScrapeCreators. Tự nhập trên từng máy; không có thì vẫn làm được video, chỉ thiếu bước xem video TikTok cùng loại.
 - Lịch tự chạy hằng ngày. Quy trình này cần người duyệt ở ba chỗ.
 - Ảnh sản phẩm của shop trong phim mẫu.

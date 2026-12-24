@@ -34,7 +34,7 @@ Chạy `xem` trước. Kho đi kèm gói đọc ngày 18/12/2026: dùng để l�
 
 1. **Trình duyệt của chủ kênh** (Claude in Chrome, chủ kênh tự đăng nhập): trang chọn sản phẩm trong TikTok Affiliate hoặc Shopee Affiliate, vì ở đó thấy luôn mức hoa hồng. Tìm theo từng từ khóa, xếp theo bán chạy. Chỉ đọc, không bấm mua, không gửi yêu cầu nào.
 2. **Trang tìm kiếm thường** của sàn: chỉ để lấy ý, vì không cho thấy hoa hồng.
-3. **ScrapeCreators** (`tim`): chỉ khi chủ kênh có khóa riêng và đồng ý tốn lượt. Mỗi từ khóa một lần gọi. Chủ kênh tự đặt khóa vào biến môi trường, không dán vào chat hay file.
+3. **ScrapeCreators** (`tim`): gom nhanh hàng bán chạy để lấy ý, **không có hoa hồng**. Mỗi từ khóa một lượt gọi. Chủ kênh tự nhập khóa bằng `dat_khoa.ps1`, không dán vào chat.
 
 Ghi món đọc được thành file JSON rồi `nap <file> --nhom <nhóm>`:
 
@@ -82,12 +82,26 @@ Món chủ kênh đưa thẳng mà chưa có trong kho: xin link sản phẩm th
 - **Trang hàng:** xem ảnh `ho-so/<mã>.jpg` trước, rồi tên, ảnh, mô tả, cỡ, trong hộp có gì. Không đọc được trang thì chỉ dùng điều có trong tên và ảnh; đã đủ 2 điểm mạnh thì làm tiếp, thiếu mới xin chủ kênh chụp mô tả. Không suy ra tính năng.
 - **Đánh giá người mua:** đọc cả đánh giá xấu. Lấy nỗi lo và cách nói thật của họ. Tóm ý, không chép nguyên lời đánh giá lên video.
 - **Cách dùng:** nguồn chuyên ngành, trang hãng, cơ quan nhà nước. Các nguồn mâu thuẫn thì bỏ ý đó.
-- **Video cùng loại đang nhiều tương tác:** ghi cách mở đầu, không chép lời, không tải về dùng.
+- **Video cùng loại đang nhiều tương tác:** theo Bước 5b.
 - Câu quảng cáo của shop không phải bằng chứng cho công dụng.
 
 Dưới 2 điểm mạnh có bằng chứng thì dừng, đề nghị đổi món. Đủ thì `dung <mã> <tên phim>` và chuyển sang `lam-video-vui` bước 2, mang theo hồ sơ.
 
 Ví dụ đã làm tốt, túi hút của phim cái mền: điểm mạnh lấy từ tên và ảnh shop (khóa zip kép, hút xẹp, túi trong, vừa vali 24 và 28 inch); cách dùng lấy từ báo (giặt sạch, phơi khô, đừng ép da và lông vũ). Bỏ "tặng kèm bơm" và "tiết kiệm 80%" vì trang không xác nhận được.
+
+## Bước 5b. Ý video từ TikTok (nên làm, sau khi đã chốt món)
+
+Dùng skill `last30days` để xem video cùng loại đang nhiều lượt xem. Skill này tìm **video**, không cho biết hoa hồng, nên không dùng để chọn món.
+
+```powershell
+& $PY -X utf8 "{{GOC}}\he\san_pham.py" y-tuong <mã> "túi hút chân không" --hashtag tuihutchankhong
+```
+
+- Từ khóa là **tên loại hàng**, không kèm tên shop. Hashtag viết liền không dấu.
+- Lệnh in ngày, lượt xem, thích, bình luận, mô tả, link; bản đầy đủ lưu ở `ho-so/<mã>-tiktok.json`. Mỗi lần tốn vài lượt gọi, một món chạy 1 lần là đủ, nhiều nhất 2.
+- Lấy ra: 3 cách mở đầu có nhiều lượt xem, điều người mua lo, góc chưa ai làm. So lượt xem trong cùng một lần tìm. Video nhiều lượt xem có thể đang chạy quảng cáo, nên chỉ coi là gợi ý.
+- Không chép lời, cốt truyện, không tải video về dùng. Ghi tóm tắt và link vào mục 4 của hồ sơ.
+- Chưa có khóa hoặc hết lượt thì bỏ qua bước này, không chặn việc làm video. YouTube trong skill này tìm không ra kết quả khi thử ngày 24/12/2026, đừng dựa vào.
 
 ## Bước 6. Sau khi đăng
 

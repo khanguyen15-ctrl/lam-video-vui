@@ -4,7 +4,7 @@ Bạn đang ở máy mới. Mục tiêu: cài đủ, thử máy bằng phim mẫ
 
 ## 1. Nói trước với người dùng
 
-Bộ cài sẽ cài (nếu thiếu) Python 3.12, ffmpeg, Node.js, Codex CLI; tải giọng KorvaTTS và Whisper; chép 4 skill, 1 agent vào thư mục `.claude` của người dùng; tạo `C:\VideoVui`. Hỏi đồng ý và hỏi muốn đặt ở ổ nào. File cùng tên có sẵn được cất vào thư mục sao lưu, không xóa.
+Bộ cài sẽ cài (nếu thiếu) Python 3.12, ffmpeg, Node.js, Codex CLI; tải giọng KorvaTTS và Whisper; chép 5 skill, 1 agent vào thư mục `.claude` của người dùng; tạo `C:\VideoVui`. Hỏi đồng ý và hỏi muốn đặt ở ổ nào. File cùng tên có sẵn được cất vào thư mục sao lưu, không xóa.
 
 ## 2. Cài
 
@@ -39,7 +39,8 @@ Không nhập mật khẩu thay. Hướng dẫn từng việc rồi chờ báo x
 
 - Codex: chạy `codex login`, đăng nhập ChatGPT. Kiểm bằng `codex login status`.
 - Chrome: cài tiện ích Claude in Chrome từ trang của Claude, đăng nhập cùng tài khoản Claude.
-- Sàn affiliate: đăng nhập TikTok Affiliate hoặc Shopee Affiliate trong Chrome để Claude đọc hoa hồng khi tìm sản phẩm. ScrapeCreators là tùy chọn, không cần để chạy.
+- Sàn affiliate: đăng nhập TikTok Affiliate hoặc Shopee Affiliate trong Chrome để Claude đọc hoa hồng khi tìm sản phẩm. Mở sẵn phần chọn sản phẩm có hiện % hoa hồng để Claude kiểm đọc được không. Bị đẩy về khu vực khác hoặc captcha thì dừng, xin ảnh chụp từ app.
+- ScrapeCreators (nên có): chủ kênh tự mở PowerShell ở thư mục gói, chạy `powershell -ExecutionPolicy Bypass -File .\dat_khoa.ps1` rồi dán khóa. Không nhận khóa qua chat, không đọc file chứa khóa.
 - Flow: mở https://labs.google/fx/tools/flow trong Chrome, đăng nhập Google. Đọc số tín dụng còn lại và báo người dùng. Chưa tạo clip nào ở bước này.
 
 ## 6. Hồ sơ kênh
@@ -48,4 +49,4 @@ Hỏi ba điều rồi điền vào `C:\VideoVui\CLAUDE.md`: cách xưng hô; k�
 
 ## 7. Báo kết quả
 
-Một bảng: mục, trạng thái (xong / chờ người dùng / chưa thử được). Nhắc mở Claude Code mới ở `C:\VideoVui` để nhận skill và agent.
+Một bảng: mục, trạng thái (xong / chờ người dùng / chưa thử được). Nhắc mở Claude Code mới ở `C:\VideoVui` để nhận skill và agent. Việc đầu tiên ở đó là tìm sản phẩm có hoa hồng, sau khi chủ kênh đã đăng nhập Chrome.

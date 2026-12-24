@@ -31,10 +31,12 @@ bao(any(hub.glob("models--*whisper-medium*/snapshots/*/model.bin")), "máy nghe 
 bao((G / "nhan-vat/nguoi-dan-thu/chan-dung.png").exists(), "ảnh người dẫn Thu", "chép lại từ gói")
 bao(shutil.disk_usage(G).free > 10e9, f"còn trống {shutil.disk_usage(G).free / 1e9:.0f} GB", "cần ít nhất 10 GB")
 nha = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
-for x in ("skills/tim-san-pham/SKILL.md", "skills/lam-video-vui/SKILL.md", "skills/viet-kich-ban-vui/SKILL.md", "skills/humanizer/SKILL.md", "agents/art-director.md"): bao((nha / x).exists(), f"Claude: {x}", "chạy lại cai_dat.ps1")
+for x in ("skills/tim-san-pham/SKILL.md", "skills/lam-video-vui/SKILL.md", "skills/viet-kich-ban-vui/SKILL.md", "skills/humanizer/SKILL.md", "skills/last30days/SKILL.md", "agents/art-director.md"): bao((nha / x).exists(), f"Claude: {x}", "chạy lại cai_dat.ps1")
 print("\n== Cần để làm hình mới (chủ kênh tự đăng nhập)")
 c = shutil.which("codex.cmd") or shutil.which("codex"); bao(bool(c), "Codex CLI (vẽ khung hình)", "npm install -g @openai/codex", False)
 if c: r = chay(c, "login", "status"); bao(r[0] == 0 and "not logged" not in r[1].lower(), "Codex đã đăng nhập ChatGPT", "chủ kênh tự chạy: codex login", False)
 bao(any(Path(x).exists() for x in (os.path.expandvars(r"%ProgramFiles%\Google\Chrome\Application\chrome.exe"), os.path.expandvars(r"%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe"), os.path.expandvars(r"%LocalAppData%\Google\Chrome\Application\chrome.exe"))), "Google Chrome", "winget install Google.Chrome", False)
+import san_pham
+bao(bool(san_pham.doc_khoa()), "khóa ScrapeCreators (xem video TikTok cùng loại)", "chủ kênh tự chạy: dat_khoa.ps1 trong thư mục gói", False)
 print("Máy không tự kiểm được: tiện ích Claude in Chrome đã kết nối chưa, Google Flow đã đăng nhập và còn tín dụng chưa. Claude kiểm bằng cách mở Flow.")
 print("\nKẾT QUẢ:", "đủ phần bắt buộc" if not hong else f"còn thiếu {hong} mục bắt buộc"); sys.exit(bool(hong))

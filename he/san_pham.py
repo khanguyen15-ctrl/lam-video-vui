@@ -4,14 +4,15 @@
   python san_pham.py xem --de-xuat                  chỉ món đã thấy có hoa hồng: chỉ nhóm này được đưa chủ kênh chọn
   python san_pham.py nap <file.json> --nhom N       nhập món Claude đọc được trên trình duyệt
   python san_pham.py ho-so <mã>                     tạo hồ sơ nghiên cứu để điền, tải ảnh hàng nếu kho có
+  python san_pham.py y-tuong <mã> "<loại hàng>" [--hashtag viet-lien] [--ngay 180]   video TikTok cùng loại (skill last30days)
   python san_pham.py affiliate <mã> [--link URL] [--hoa-hong 10] [--da-them]   ghi điều chủ kênh báo
   python san_pham.py dung <mã> <tên phim>           đánh dấu đã làm (chưa có link affiliate thì từ chối)
   python san_pham.py loai <mã> <lý do>              không đưa ra lại
   python san_pham.py tim [--nhom N]                 TÙY CHỌN: tìm hàng loạt trên TikTok Shop qua ScrapeCreators,
-                                                    cần khóa riêng của chủ kênh ở biến SCRAPECREATORS_API_KEY
+                                                    cần khóa ScrapeCreators (chủ kênh chạy dat_khoa.ps1)
 Dữ liệu nằm ở thư mục san-pham cạnh he: cau_hinh.json (nhóm, từ khóa, mức lọc), kho.json, ho-so/.
 """
-import argparse, json, os, re, sys, time, urllib.parse, urllib.request
+import argparse, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 from datetime import date
 from pathlib import Path
 
@@ -97,9 +98,17 @@ def doc_ket_qua_tim(r):
     return ra
 
 
+def doc_khoa():
+    """Khóa dùng chung với skill last30days: biến môi trường trước, rồi ~/.config/last30days/.env."""
+    if os.environ.get("SCRAPECREATORS_API_KEY"): return os.environ["SCRAPECREATORS_API_KEY"]
+    f = Path.home() / ".config" / "last30days" / ".env"
+    m = re.search(r"^\s*SCRAPECREATORS_API_KEY\s*=\s*[\"']?([^\s\"'#]+)", f.read_text(encoding="utf-8-sig"), re.M) if f.exists() else None
+    return m and m.group(1)
+
+
 def tim(tu_khoa):
-    khoa = os.environ.get("SCRAPECREATORS_API_KEY")
-    if not khoa: raise LoiKho("chưa có SCRAPECREATORS_API_KEY. Không bắt buộc: đọc món trên trình duyệt rồi dùng lệnh nap")
+    khoa = doc_khoa()
+    if not khoa: raise LoiKho("chưa có khóa ScrapeCreators, chủ kênh chạy dat_khoa.ps1. Không bắt buộc: đọc món trên trình duyệt rồi dùng lệnh nap")
     u = "https://api.scrapecreators.com/v1/tiktok/shop/search?" + urllib.parse.urlencode({"query": tu_khoa, "region": "VN"})
     with urllib.request.urlopen(urllib.request.Request(u, headers={"x-api-key": khoa}), timeout=90) as r: return doc_ket_qua_tim(json.loads(r.read().decode("utf-8")))
 
@@ -115,6 +124,20 @@ def tai_anh(p):
         with urllib.request.urlopen(urllib.request.Request(p["anh"], headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r: Image.open(io.BytesIO(r.read(20_000_000))).convert("RGB").save(f, quality=95)
         return f
     except Exception: return None
+
+
+def y_tuong(ma, loai, hashtag, ngay):
+    """Tìm video cùng loại bằng last30days, lưu ho-so/<mã>-tiktok.json. Chỉ để lấy ý, không nói gì về hoa hồng."""
+    ma_skill = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude") / "skills" / "last30days" / "scripts" / "last30days.py"
+    if not ma_skill.exists(): raise LoiKho("chưa có skill last30days, chạy lại cai_dat.ps1")
+    if not doc_khoa(): raise LoiKho("chưa có khóa ScrapeCreators, chủ kênh chạy dat_khoa.ps1. Bỏ qua bước này vẫn làm video được")
+    lenh = [sys.executable, "-X", "utf8", str(ma_skill), loai, "--search", "tiktok", "--quick", "--days", str(ngay), "--emit", "json"] + (["--tiktok-hashtags", hashtag.lstrip("#")] if hashtag else [])
+    try: r = subprocess.run(lenh, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=240, stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired: raise LoiKho("last30days chạy quá 4 phút")
+    if r.returncode or "{" not in r.stdout: raise LoiKho(f"last30days lỗi: {r.stderr[-300:]}")
+    d = json.loads(r.stdout[r.stdout.index("{"):]); tt = (d.get("source_status") or {}).get("tiktok")
+    f = GOC / "ho-so" / f"{ma}-tiktok.json"; f.parent.mkdir(exist_ok=True); f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    return f, tt, sorted(d.get("results") or [], key=lambda x: -((x.get("engagement") or {}).get("views") or 0))
 
 
 HO_SO = """# Hồ sơ: {ten}
@@ -152,6 +175,7 @@ def main(a=None):
     s = S.add_parser("xem"); s.add_argument("--nhom"); s.add_argument("--top", type=int, default=10); s.add_argument("--de-xuat", action="store_true")
     s = S.add_parser("nap"); s.add_argument("file"); s.add_argument("--nhom", required=True); s.add_argument("--khong-loc", action="store_true", help="món chủ kênh tự chọn: vẫn nhập dù ngoài mức lọc")
     s = S.add_parser("ho-so"); s.add_argument("ma")
+    s = S.add_parser("y-tuong"); s.add_argument("ma"); s.add_argument("loai"); s.add_argument("--hashtag"); s.add_argument("--ngay", type=int, default=180)
     s = S.add_parser("affiliate"); s.add_argument("ma"); s.add_argument("--link"); s.add_argument("--hoa-hong", type=float); s.add_argument("--da-them", action="store_true")
     s = S.add_parser("dung"); s.add_argument("ma"); s.add_argument("phim")
     s = S.add_parser("loai"); s.add_argument("ma"); s.add_argument("ly_do")
@@ -174,6 +198,9 @@ def main(a=None):
             p = lay(k, a.ma); f = GOC / "ho-so" / f"{a.ma}.md"; f.parent.mkdir(exist_ok=True)
             if not f.exists(): f.write_text(HO_SO.format(**{**p, "shop": p.get("shop") or "chưa rõ", "diem": p["diem"] or "chưa có"}), encoding="utf-8")
             print(f); print(tai_anh(p) or "chưa có ảnh hàng: xin chủ kênh chụp từ app")
+        elif a.l == "y-tuong":
+            lay(k, a.ma); f, tt, ds = y_tuong(a.ma, a.loai, a.hashtag, a.ngay); print(f"{len(ds)} video, trạng thái TikTok: {tt} · lưu {f}")
+            for x in ds: e = x.get("engagement") or {}; print(f"{x.get('published_at')} · {e.get('views') or 0:,} xem · {e.get('likes') or 0:,} thích · {e.get('comments') or 0:,} bình luận\n   {(x.get('title') or '')[:150]}\n   {x.get('url')}")
         elif a.l == "affiliate":
             p = lay(k, a.ma)
             if a.link:
