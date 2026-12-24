@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+/he/mo-hinh/
+# phim đang làm nằm ngoài repo (C:\VideoVui\phim); đây là file dựng thử phim mẫu
+/he/mau/**/video_cam*
+.env

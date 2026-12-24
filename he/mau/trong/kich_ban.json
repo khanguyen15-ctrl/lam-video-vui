@@ -1,0 +1,101 @@
+{
+ "ten": "ten-phim",
+ "gan_san_pham": true,
+ "san_pham": "",
+ "link_affiliate": "",
+ "da_them_gian_hang": false,
+ "duyet": {
+  "loi": "",
+  "khung": ""
+ },
+ "vai": {
+  "men": {
+   "ten": "Mền",
+   "giong": "quynh_nhu",
+   "toc_do": 1.79,
+   "mau": [
+    255,
+    226,
+    74
+   ]
+  },
+  "meo": {
+   "ten": "Mèo",
+   "giong": "bao_kim",
+   "toc_do": 1.1,
+   "cao_do": 1.45,
+   "nhip": 0.88,
+   "mau": [
+    255,
+    183,
+    60
+   ]
+  }
+ },
+ "cau": {
+  "a1": {
+   "vai": "men",
+   "doc": "Lời câu một.",
+   "ngac_nhien": {
+    "k": 1.12,
+    "nang": 2,
+    "doan": []
+   }
+  },
+  "m1": {
+   "vai": "meo",
+   "doc": "Khoan. Câu lật."
+  }
+ },
+ "canh": [
+  {
+   "ma": "S1",
+   "chu_y": 1440,
+   "hinh": [
+    {
+     "file": "clip/K1.mp4"
+    }
+   ],
+   "loi": [
+    {
+     "cau": "a1",
+     "lang": 0.12,
+     "chu": "Lời *câu* *một.*"
+    }
+   ]
+  },
+  {
+   "ma": "S2",
+   "chu_y": 1240,
+   "duoi": 1.2,
+   "hinh": [
+    {
+     "file": "clip/K2.mp4"
+    }
+   ],
+   "loi": [
+    {
+     "cau": "m1",
+     "lang": 1.2,
+     "chu": "Khoan.",
+     "tieng": [
+      0,
+      1
+     ]
+    },
+    {
+     "cau": "m1",
+     "lang": 0.7,
+     "chu": "Câu lật.",
+     "tieng": [
+      1,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "nhac": {},
+ "caption": "",
+ "chu_bia": ""
+}

@@ -1,0 +1,17 @@
+{
+  "_ghi_chu": "Thang chấm hình của agent art-director. Máy (cham.py) tự tính tổng và kết luận từ điểm agent cho, agent không tự ghi đạt. Chủ kênh chỉnh ngưỡng ở đây.",
+  "diem_dat": 80,
+  "moi_tieu_chi_toi_thieu": 6,
+  "vong_toi_da": 3,
+  "dung_hinh_toi_da_giay": 1.0,
+  "canh_dai_hon_duyet_giay": 0.6,
+  "tieu_chi": [
+    {"ma": "hook", "ten": "2 giây đầu", "trong_so": 15, "bo_trong": false},
+    {"ma": "san_pham", "ten": "Đúng sản phẩm, đúng vật", "trong_so": 20, "bo_trong": false},
+    {"ma": "khop_loi", "ten": "Hình khớp lời từng cảnh", "trong_so": 15, "bo_trong": false},
+    {"ma": "nguoi", "ten": "Người dẫn, bàn tay", "trong_so": 10, "bo_trong": true},
+    {"ma": "bo_cuc_chu", "ten": "Bố cục và chữ", "trong_so": 15, "bo_trong": false},
+    {"ma": "chuyen_dong", "ten": "Chuyển động, nhịp", "trong_so": 15, "bo_trong": false},
+    {"ma": "chat_luong", "ten": "Màu, ánh sáng, độ nét", "trong_so": 10, "bo_trong": false}
+  ]
+}

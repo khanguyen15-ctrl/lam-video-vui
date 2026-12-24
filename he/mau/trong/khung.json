@@ -1,0 +1,24 @@
+{
+ "chuan": "1",
+ "tham_chieu": [
+  {
+   "file": "tham-chieu/san-pham.png",
+   "la": "product photo"
+  },
+  {
+   "file": "tham-chieu/thu.jpg",
+   "la": "the woman"
+  },
+  {
+   "file": "tham-chieu/meo.png",
+   "la": "the cat"
+  }
+ ],
+ "chung": "(tiếng Anh) phong cách, sản phẩm, căn phòng, người, mèo: xem he/mau/cai-men/khung.json",
+ "canh": {
+  "1": ""
+ },
+ "chuyen_dong": {
+  "1": ""
+ }
+}

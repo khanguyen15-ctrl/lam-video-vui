@@ -1,0 +1,590 @@
+{
+ "ten": "cai-men-bi-duoi-khoi-tu",
+ "gan_san_pham": true,
+ "san_pham": "Bộ túi hút chân không zip kép (video mẫu, chủ kênh duyệt 23/12/2026)",
+ "link_affiliate": "",
+ "da_them_gian_hang": false,
+ "duyet": {
+  "loi": "2026-12-23",
+  "khung": "2026-12-23"
+ },
+ "vai": {
+  "men": {
+   "ten": "Mền",
+   "giong": "quynh_nhu",
+   "toc_do": 1.79,
+   "mau": [
+    255,
+    226,
+    74
+   ]
+  },
+  "meo": {
+   "ten": "Mèo",
+   "giong": "bao_kim",
+   "toc_do": 1.1,
+   "cao_do": 1.45,
+   "nhip": 0.88,
+   "mau": [
+    255,
+    183,
+    60
+   ]
+  }
+ },
+ "cau": {
+  "a1": {
+   "vai": "men",
+   "doc": "Tui là cái mền, tui sắp bị đuổi khỏi tủ!",
+   "ngac_nhien": {
+    "k": 1.3,
+    "nang": 3,
+    "doan": [
+     [
+      4,
+      10,
+      14
+     ]
+    ]
+   }
+  },
+  "hay": {
+   "vai": "men",
+   "doc": "Hầy.",
+   "toc_do": 0.8,
+   "cam_xuc": {
+    "dai": 0.55,
+    "f0": 275,
+    "f1": 165,
+    "them": 0.22,
+    "hoi": 0.3
+   }
+  },
+  "a2": {
+   "vai": "men",
+   "doc": "Tội của tui: một mình chiếm nửa tủ đồ.",
+   "ngac_nhien": {
+    "k": 1.12,
+    "nang": 2,
+    "doan": []
+   }
+  },
+  "a3": {
+   "vai": "men",
+   "doc": "Chủ nhà đem tui đi giặt sạch, phơi khô.",
+   "ngac_nhien": {
+    "k": 1.12,
+    "nang": 2,
+    "doan": []
+   }
+  },
+  "a4": {
+   "vai": "men",
+   "doc": "Tưởng được cưng, ai dè bị nhét vô túi!",
+   "ngac_nhien": {
+    "k": 1.18,
+    "nang": 3,
+    "doan": [
+     [
+      3,
+      9,
+      10
+     ]
+    ]
+   }
+  },
+  "troi": {
+   "vai": "men",
+   "doc": "Trời ơi.",
+   "toc_do": 0.85,
+   "cam_xuc": {
+    "dai": 0.72,
+    "f0": 265,
+    "f1": 165,
+    "them": 0.15,
+    "hoi": 0.22
+   }
+  },
+  "a5": {
+   "vai": "men",
+   "doc": "Túi hút chân không, khóa zip kép.",
+   "ngac_nhien": {
+    "k": 1.1,
+    "nang": 2,
+    "doan": []
+   }
+  },
+  "a6": {
+   "vai": "men",
+   "doc": "Hai lớp khóa, tui hết đường trốn!",
+   "ngac_nhien": {
+    "k": 1.25,
+    "nang": 3,
+    "doan": [
+     [
+      0,
+      3,
+      11
+     ]
+    ]
+   }
+  },
+  "a7": {
+   "vai": "men",
+   "doc": "Ủa, hút một cái là tui xẹp lép!",
+   "ngac_nhien": {
+    "k": 1.35,
+    "nang": 8,
+    "doan": [
+     [
+      0,
+      1,
+      18
+     ],
+     [
+      6,
+      8,
+      14
+     ]
+    ]
+   }
+  },
+  "a8": {
+   "vai": "men",
+   "doc": "Hồi nãy nửa cái tủ, giờ nằm gọn một góc hà.",
+   "ngac_nhien": {
+    "k": 1.25,
+    "nang": 2,
+    "doan": [
+     [
+      5,
+      11,
+      11
+     ]
+    ]
+   }
+  },
+  "a9": {
+   "vai": "men",
+   "doc": "Túi trong suốt, khỏi lục cũng thấy tui.",
+   "ngac_nhien": {
+    "k": 1.15,
+    "nang": 3,
+    "doan": []
+   }
+  },
+  "a10": {
+   "vai": "men",
+   "doc": "Tết về quê, vali hai_bốn, hai_tám inch đều bỏ vừa hết trơn.",
+   "ngac_nhien": {
+    "k": 1.25,
+    "nang": 2,
+    "doan": [
+     [
+      7,
+      12,
+      12
+     ]
+    ]
+   }
+  },
+  "a11": {
+   "vai": "men",
+   "doc": "Tủ chật, vali chật, bấm giỏ hàng coi túi nghen!",
+   "ngac_nhien": {
+    "k": 1.1,
+    "nang": 2,
+    "doan": []
+   }
+  },
+  "m1": {
+   "vai": "meo",
+   "doc": "Khoan. Tui chờ chỗ trống này lâu lắm rồi đó."
+  }
+ },
+ "canh": [
+  {
+   "ma": "S1",
+   "chu_y": 1262,
+   "hinh": [
+    {
+     "file": "clip/K1.mp4"
+    }
+   ],
+   "loi": [
+    {
+     "cau": "a1",
+     "lang": 0.12,
+     "chu": "Tui là cái mền,|tui sắp bị|ĐUỔI KHỎI TỦ!",
+     "dau": {
+      "chu": "ĐUỔI KHỎI TỦ",
+      "mau": "do",
+      "goc": 5,
+      "y": 330
+     }
+    },
+    {
+     "cau": "hay",
+     "lang": 0.5,
+     "chu": "*Hầy…*"
+    },
+    {
+     "cau": "a2",
+     "lang": 0.25,
+     "chu": "Tội của tui: một mình|chiếm *nửa* *tủ* *đồ.*"
+    }
+   ]
+  },
+  {
+   "ma": "S2",
+   "chu_y": 1440,
+   "chu_y_cuoi": 262,
+   "hinh": [
+    {
+     "file": "clip/K2.mp4",
+     "het": {
+      "loi": 2,
+      "tieng": 0
+     }
+    },
+    {
+     "file": "clip/K3.mp4",
+     "tu": 4.35,
+     "cham": 0.63,
+     "cat": "810:1440:0:220"
+    }
+   ],
+   "loi": [
+    {
+     "cau": "a3",
+     "lang": 0.12,
+     "chu": "Chủ nhà đem tui đi|GIẶT SẠCH, PHƠI KHÔ.",
+     "dau": {
+      "chu": "GIẶT SẠCH, PHƠI KHÔ",
+      "mau": "xanh",
+      "goc": 3,
+      "y": 1215,
+      "to": 0.2,
+      "het": {
+       "loi": 2,
+       "tieng": 0
+      }
+     }
+    },
+    {
+     "cau": "a4",
+     "lang": 0.6,
+     "chu": "Tưởng được *cưng,*|ai dè bị *nhét* *vô* *túi!*"
+    },
+    {
+     "cau": "troi",
+     "lang": 0.45,
+     "chu": "*Trời* *ơi…*"
+    }
+   ]
+  },
+  {
+   "ma": "S3",
+   "chu_y": 1440,
+   "hinh": [
+    {
+     "file": "clip/K3.mp4",
+     "tu": 5.3,
+     "cham": 0.63
+    }
+   ],
+   "loi": [
+    {
+     "cau": "a5",
+     "lang": 0.12,
+     "chu": "Túi hút chân không, khóa|ZIP KÉP.",
+     "dau": {
+      "chu": "ZIP KÉP",
+      "mau": "do",
+      "goc": 4,
+      "y": 250
+     }
+    },
+    {
+     "cau": "a6",
+     "lang": 0.6,
+     "chu": "*Hai* *lớp* *khóa,*|tui hết đường trốn!"
+    }
+   ],
+   "tieng_dong": [
+    {
+     "loai": "khoa",
+     "luc": {
+      "giay": 1.0
+     },
+     "dai": 1.7,
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "ma": "S4",
+   "chu_y": 430,
+   "duoi": 1.0,
+   "hinh": [
+    {
+     "file": "clip/K4.mp4",
+     "het": {
+      "loi": 0,
+      "tieng": 6
+     }
+    },
+    {
+     "file": "clip/K4.mp4",
+     "tu": 5.95,
+     "cham": 0.625
+    }
+   ],
+   "loi": [
+    {
+     "cau": "a7",
+     "lang": 0.12,
+     "chu": "Ủa, hút một cái là tui|XẸP LÉP!",
+     "dau": {
+      "chu": "XẸP LÉP!",
+      "mau": "cam",
+      "goc": -4,
+      "y": 400,
+      "to": 0
+     }
+    }
+   ],
+   "rung": [
+    {
+     "loi": 0,
+     "tieng": 6
+    }
+   ],
+   "tieng_dong": [
+    {
+     "loai": "hut",
+     "luc": {
+      "giay": 0
+     },
+     "dai": "canh"
+    },
+    {
+     "loai": "xep",
+     "luc": {
+      "loi": 0,
+      "tieng": 6,
+      "lech": -0.12
+     },
+     "dai": 0.32
+    },
+    {
+     "loai": "tho",
+     "luc": {
+      "loi": 0,
+      "tieng": 6,
+      "lech": 0.48
+     }
+    }
+   ]
+  },
+  {
+   "ma": "S5",
+   "chu_y": 1440,
+   "hinh": [
+    {
+     "file": "clip/K6.mp4",
+     "het": {
+      "loi": 1,
+      "lech": -0.06
+     }
+    },
+    {
+     "file": "khung/can-tui.png"
+    }
+   ],
+   "tien": {
+    "tu": {
+     "loi": 1
+    },
+    "muc": 0.09
+   },
+   "loi": [
+    {
+     "cau": "a8",
+     "lang": 0.12,
+     "chu": "Hồi nãy *nửa* *cái* *tủ,*|giờ *nằm* *gọn* một góc hà."
+    },
+    {
+     "cau": "a9",
+     "lang": 0.6,
+     "chu": "TÚI TRONG SUỐT,|khỏi lục cũng *thấy* *tui.*",
+     "dau": {
+      "chu": "TÚI TRONG SUỐT",
+      "mau": "xanh",
+      "goc": 4,
+      "y": 330,
+      "ting": true
+     }
+    }
+   ],
+   "the": [
+    {
+     "file": "clip/K1.mp4",
+     "giay": 0.3,
+     "o": [
+      540,
+      690,
+      980,
+      1250
+     ],
+     "chu": "TRƯỚC",
+     "mau": "do",
+     "x": 535,
+     "y": 397,
+     "luc": {
+      "giay": 0.12
+     },
+     "het": {
+      "loi": 1,
+      "lech": -0.1
+     }
+    },
+    {
+     "file": "clip/K6.mp4",
+     "giay": 0.1,
+     "o": [
+      585,
+      690,
+      1025,
+      1250
+     ],
+     "chu": "SAU",
+     "mau": "xanh",
+     "x": 838,
+     "y": 397,
+     "luc": {
+      "loi": 0,
+      "tieng": 5
+     },
+     "het": {
+      "loi": 1,
+      "lech": -0.1
+     }
+    }
+   ]
+  },
+  {
+   "ma": "S6",
+   "chu_y": 525,
+   "hinh": [
+    {
+     "file": "clip/K8.mp4",
+     "tu": 2.1,
+     "den": 4.55,
+     "vua": true,
+     "het": {
+      "loi": 1,
+      "lech": -0.1
+     }
+    },
+    {
+     "file": "clip/K8.mp4",
+     "tu": 5.6,
+     "den": 8,
+     "vua": true,
+     "cat": "1010:1796:20:20"
+    }
+   ],
+   "loi": [
+    {
+     "cau": "a10",
+     "lang": 0.12,
+     "chu": "Tết về quê,|VALI 24, 28 INCH|*đều* *bỏ* *vừa* hết trơn.",
+     "dau": {
+      "chu": "VALI 24, 28 INCH",
+      "mau": "do",
+      "goc": 4,
+      "y": 330,
+      "ting": true,
+      "het": {
+       "loi": 1,
+       "lech": -0.1
+      }
+     }
+    },
+    {
+     "cau": "a11",
+     "lang": 0.6,
+     "chu": "Tủ chật, vali chật,|bấm *giỏ* *hàng* coi *túi* nghen!"
+    }
+   ],
+   "moi": {
+    "loi": 1,
+    "dong": [
+     "Bấm giỏ hàng",
+     "coi túi"
+    ]
+   }
+  },
+  {
+   "ma": "S7",
+   "chu_y": 1240,
+   "duoi": 1.2,
+   "hinh": [
+    {
+     "file": "clip/K7.mp4",
+     "tu": 3.0,
+     "cham": 0.61,
+     "noi_suy": true
+    }
+   ],
+   "tien": {
+    "tu": {
+     "loi": 0
+    },
+    "muc": 0.08,
+    "trong": 3.4,
+    "mu": 1.3,
+    "tam": [
+     590,
+     850
+    ]
+   },
+   "loi": [
+    {
+     "cau": "m1",
+     "lang": 1.2,
+     "chu": "Khoan.",
+     "tieng": [
+      0,
+      1
+     ]
+    },
+    {
+     "cau": "m1",
+     "lang": 0.7,
+     "chu": "Tui chờ chỗ trống này|*lâu* *lắm* *rồi* đó.",
+     "tieng": [
+      1,
+      10
+     ]
+    }
+   ]
+  }
+ ],
+ "nhac": {
+  "doi_canh": "S5",
+  "nin": [
+   {
+    "canh": "S4",
+    "luc": {
+     "loi": 0,
+     "tieng": 6
+    },
+    "dai": 0.7
+   }
+  ]
+ },
+ "caption": "Cái mền chiếm nửa tủ bị đuổi, ai dè có đứa chờ sẵn. Nhớ giặt sạch, phơi khô trước khi cho vô túi, đừng ép đồ da với áo lông vũ. Bấm giỏ hàng coi túi nghen. #tuihutchankhong #dontu #donnhadontet #xepvali #meo",
+ "chu_bia": "Cái mền bị đuổi khỏi tủ"
+}
