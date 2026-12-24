@@ -7,8 +7,8 @@ Gói này cài cho Claude Code trên máy Windows khác cách làm video vui ki�
 | Bước | Làm gì | Ai quyết |
 |---|---|---|
 | 1. Ngách | Xem nhu cầu, mùa, rủi ro, chọn nhóm hàng | Chủ kênh chốt |
-| 2. Tìm sản phẩm | Gom món bán chạy, lọc, đưa 2–4 món kèm ý chuyện | Chủ kênh chọn |
-| 3. Link affiliate | Kiểm hoa hồng, lấy link. Chưa có link thì dừng | Chủ kênh lấy |
+| 2. Tìm sản phẩm | Gom món bán chạy, lọc, kiểm hoa hồng, chỉ đưa 2–4 món có hoa hồng kèm ý chuyện | Chủ kênh chọn |
+| 3. Link affiliate | Lấy link của món đã chọn. Chưa có link thì dừng | Chủ kênh lấy |
 | 4. Hồ sơ | Điểm mạnh có bằng chứng, nỗi lo người mua, cách dùng, câu không được nói | Claude |
 | 5. Lời và giọng | Tiểu phẩm 20–35 giây, bản nghe thử | **Duyệt 1** |
 | 6. Khung hình | Vẽ khung, báo số tín dụng | **Duyệt 2** |

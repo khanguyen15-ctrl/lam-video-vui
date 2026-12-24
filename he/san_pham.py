@@ -1,6 +1,7 @@
 """Kho sản phẩm để chọn làm video: lọc, xếp hạng, hồ sơ nghiên cứu, cổng link affiliate. Không cần khóa nào.
 
   python san_pham.py xem [--nhom N] [--top 10]      bảng xếp theo số đã bán, bỏ món đã dùng hoặc đã loại
+  python san_pham.py xem --de-xuat                  chỉ món đã thấy có hoa hồng: chỉ nhóm này được đưa chủ kênh chọn
   python san_pham.py nap <file.json> --nhom N       nhập món Claude đọc được trên trình duyệt
   python san_pham.py ho-so <mã>                     tạo hồ sơ nghiên cứu để điền, tải ảnh hàng nếu kho có
   python san_pham.py affiliate <mã> [--link URL] [--hoa-hong 10] [--da-them]   ghi điều chủ kênh báo
@@ -65,6 +66,7 @@ def them(k, ds, nhom, ch, loc=True):
         ly = hop_le(q, ch) if loc else ""
         if ly: bo.append((q["ten"][:50], ly)); continue
         cu = k["san_pham"].get(q["id"], {})
+        if p.get("hoa_hong") is not None: q["hoa_hong"] = float(p["hoa_hong"])
         k["san_pham"][q["id"]] = {**cu, **q, "nhom": cu.get("nhom", nhom), "shop": p.get("shop") or cu.get("shop"), "anh": p.get("anh") or cu.get("anh"), "link": p["link"].split("?")[0], "doc_ngay": date.today().isoformat()}
         giu += 1
     k["lam_moi"] = date.today().isoformat(); return giu, bo
@@ -79,6 +81,9 @@ def lay(k, ma):
 
 
 def co_link(p): return bool(p.get("da_them_gian_hang") or LINK_AFF.search(p.get("link_affiliate") or ""))
+
+
+def duoc_de_xuat(p): return (p.get("hoa_hong") or 0) > 0 or co_link(p)
 
 
 def doc_ket_qua_tim(r):
@@ -144,7 +149,7 @@ Mỗi ý ghi một nguồn. Không tìm được thì ghi "chưa xác minh" và 
 
 def main(a=None):
     P = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); S = P.add_subparsers(dest="l", required=True)
-    s = S.add_parser("xem"); s.add_argument("--nhom"); s.add_argument("--top", type=int, default=10)
+    s = S.add_parser("xem"); s.add_argument("--nhom"); s.add_argument("--top", type=int, default=10); s.add_argument("--de-xuat", action="store_true")
     s = S.add_parser("nap"); s.add_argument("file"); s.add_argument("--nhom", required=True); s.add_argument("--khong-loc", action="store_true", help="món chủ kênh tự chọn: vẫn nhập dù ngoài mức lọc")
     s = S.add_parser("ho-so"); s.add_argument("ma")
     s = S.add_parser("affiliate"); s.add_argument("ma"); s.add_argument("--link"); s.add_argument("--hoa-hong", type=float); s.add_argument("--da-them", action="store_true")
@@ -158,8 +163,8 @@ def main(a=None):
             for n, ten in ch["ten_nhom"].items():
                 if a.nhom and a.nhom != n: continue
                 print(f"\n== {n}: {ten}")
-                for p in xep(k, n)[:a.top]:
-                    hh = f" · hoa hồng {p['hoa_hong']:g}%" if p.get("hoa_hong") is not None else ""
+                for p in [p for p in xep(k, n) if duoc_de_xuat(p) or not a.de_xuat][:a.top]:
+                    hh = f" · hoa hồng {p['hoa_hong']:g}%" if p.get("hoa_hong") is not None else "" if co_link(p) else " · CHƯA KIỂM HOA HỒNG"
                     print(f"{p['id']} · bán {p['da_ban']:,} · {p['diem'] or 'chưa có'} điểm · {p['gia']:,.0f}đ{hh}{' · CÓ LINK' if co_link(p) else ''} · đọc {p['doc_ngay']}\n   {p['ten'][:90]}\n   {p['link']}")
             return 0
         if a.l == "nap":

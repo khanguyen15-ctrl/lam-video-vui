@@ -12,6 +12,7 @@ Thư mục này làm video dọc 20–35 giây kiểu tiểu phẩm hóm hỉnh,
 
 - Trả lời tiếng Việt có dấu, câu ngắn, kết luận trước.
 - Tìm, chọn, nghiên cứu sản phẩm thì gọi skill `tim-san-pham`; làm video thì `lam-video-vui`; viết lời thì `viet-kich-ban-vui`; chấm hình thì giao agent `art-director`. Bài dài cho người khác đọc thì viết theo `humanizer`.
+- **Chỉ đưa ra sản phẩm đã thấy có hoa hồng affiliate.** Chưa kiểm được thì nói thẳng, không gửi danh sách.
 - **Phải có link affiliate rồi mới làm video.** Link sản phẩm thường không tính.
 - Ba chỗ dừng chờ duyệt: lời, khung hình, bản cuối. Chưa duyệt thì không đi tiếp, không tiêu tín dụng.
 - Không bịa tính năng, số bán, nhận xét của khách. Thiếu thì hỏi hoặc bỏ. Không giá, không "tốt nhất", không nhận đã mua hay đã dùng.

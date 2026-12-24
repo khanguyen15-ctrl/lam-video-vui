@@ -42,6 +42,11 @@ class T(unittest.TestCase):
         s.nap(mon(gia=900000)); s.assertEqual(sp.kho()["san_pham"], {})
         s.assertEqual(sp.main(["nap", str(s.g / "a.json"), "--nhom", "N", "--khong-loc"]), 0); s.assertEqual(sp.main(["ho-so", s.ma]), 0)
 
+    def test_chi_de_xuat_mon_co_hoa_hong(s):
+        s.nap(mon()); s.assertFalse(sp.duoc_de_xuat(sp.kho()["san_pham"][s.ma]))
+        s.nap(mon(hoa_hong=0)); s.assertFalse(sp.duoc_de_xuat(sp.kho()["san_pham"][s.ma]))
+        s.nap(mon(hoa_hong=12)); s.nap(mon()); s.assertTrue(sp.duoc_de_xuat(sp.kho()["san_pham"][s.ma]))
+
     def test_nap_sai_khong_ghi(s): s.assertEqual(s.nap(mon(), mon(gia="58k")), 1); s.assertFalse((s.g / "kho.json").exists())
 
     def test_ho_so_khong_ghi_de(s):

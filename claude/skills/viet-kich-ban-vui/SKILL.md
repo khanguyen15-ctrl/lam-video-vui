@@ -24,7 +24,7 @@ Năm điều lấy về: **nhân vật nhỏ nói chuyện như người lớn**
 ## Bước 0. Có link affiliate trước (chỉ video gắn sản phẩm)
 
 chủ kênh chốt 23/12/2026: **phải có link affiliate rồi mới làm video.** Chưa có thì không viết kịch bản, không vẽ hình, không tạo clip.
-1. Đưa 2–3 sản phẩm hợp ý tưởng, kèm link thường, để chủ kênh kiểm trong tài khoản TikTok của mình: có mở tiếp thị liên kết không, hoa hồng bao nhiêu.
+1. **Chỉ đưa món đã thấy có hoa hồng** (chủ kênh nhắc lại 24/12/2026). Tự kiểm trong trang chọn sản phẩm affiliate trên Chrome trước khi gửi, ghi % hoa hồng và ngày đọc. Chưa kiểm được (chưa đăng nhập, captcha) thì không gửi danh sách món, chỉ xin đăng nhập hoặc ảnh chụp phần chọn sản phẩm trong app.
 2. Nhận lại từ chủ kênh link affiliate, hoặc xác nhận sản phẩm đã thêm vào gian hàng. Link thường dạng `tiktok.com/shop/pdp/…` không tính.
 3. Lấy luôn từ trang hàng các điều sẽ xuất hiện trong video: dùng kèm gì, bộ mấy cái, cỡ, có gì trong hộp.
 4. Ghi link và mức hoa hồng vào đầu note kịch bản rồi mới sang Bước 1.
