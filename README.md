@@ -26,6 +26,7 @@ Gói này cài cho Claude Code trên máy Windows khác cách làm video vui ki�
 | Tài khoản Google có tín dụng Flow | Tạo clip. Phim mẫu 7–8 clip, 10 tín dụng một clip | Anh/chị đăng nhập |
 | Chrome và tiện ích Claude in Chrome | Để Claude thao tác trên Flow | Anh/chị cài, đăng nhập |
 | Tài khoản GitHub xem được repo này | Tải gói về | Anh/chị đăng nhập |
+| Tài khoản ScrapeCreators của riêng mình (bắt buộc) | Tìm hàng, xem video TikTok cùng loại | Anh/chị đăng ký, tự nhập khóa |
 | TikTok Affiliate hoặc Shopee Affiliate của kênh | Đọc hoa hồng, lấy link gắn vào video | Anh/chị đăng nhập, lấy link |
 
 Python, ffmpeg, Node, Codex CLI, giọng đọc, máy nghe, skill và agent do bộ cài lo.
@@ -42,7 +43,7 @@ Python, ffmpeg, Node, Codex CLI, giọng đọc, máy nghe, skill và agent do b
 
    > Đọc CAI-DAT-CHO-CLAUDE.md rồi cài đặt giúp tôi. Bước nào cần tôi đăng nhập thì dừng lại nói rõ.
 
-3. Đăng nhập Chrome: TikTok Affiliate hoặc Shopee Affiliate của kênh, mở phần chọn sản phẩm có hiện % hoa hồng. Nhập khóa ScrapeCreators bằng `dat_khoa.ps1` (Claude chỉ lệnh, anh/chị tự dán khóa).
+3. Đăng nhập Chrome: TikTok Affiliate hoặc Shopee Affiliate của kênh, mở phần chọn sản phẩm có hiện % hoa hồng. **Bắt buộc:** tạo tài khoản ở [scrapecreators.com](https://scrapecreators.com), lấy khóa của mình, rồi chạy `dat_khoa.ps1` và dán vào (Claude chỉ lệnh, anh/chị tự dán). Chưa có khóa thì máy không tạo phim mới.
 
 4. Mở Claude Code mới ở `C:\VideoVui` và nói:
 
@@ -63,6 +64,6 @@ Lời kèm bản nghe thử, bảng khung hình kèm số tín dụng, rồi b�
 ## Gói này không có
 
 - Mật khẩu, khóa API, phiên đăng nhập. Máy mới đăng nhập bằng tài khoản của máy mới.
-- Khóa ScrapeCreators. Tự nhập trên từng máy; không có thì vẫn làm được video, chỉ thiếu bước xem video TikTok cùng loại.
+- Khóa ScrapeCreators. Mỗi người phải dùng khóa của mình, tự nhập trên từng máy. Lượt gọi tính vào tài khoản của người đó.
 - Lịch tự chạy hằng ngày. Quy trình này cần người duyệt ở ba chỗ.
 - Ảnh sản phẩm của shop trong phim mẫu.

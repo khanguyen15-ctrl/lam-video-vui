@@ -51,6 +51,8 @@ def main(a):
     if len(a) < 2: print(__doc__); return 2
     lenh, tm, con = a[0], Path(a[1]), a[2:]
     if lenh == "moi":
+        import san_pham
+        dung(san_pham.doc_khoa(), "chưa có khóa ScrapeCreators. Chủ kênh tự chạy dat_khoa.ps1 trong thư mục gói và dán khóa của mình")
         dung(not tm.exists() or not any(tm.iterdir()), f"{tm} đã có file, chọn tên khác"); shutil.copytree(GOC / "mau" / "trong", tm, dirs_exist_ok=True)
         for x in ("clip", "khung", "giong"): (tm / x).mkdir(exist_ok=True)
         print("Đã tạo", tm); return 0

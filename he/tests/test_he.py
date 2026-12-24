@@ -1,6 +1,7 @@
 import json, shutil, sys, tempfile, unittest
 from pathlib import Path
 G = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(G))
+from unittest import mock
 import doc_kb, vui
 
 MAU = G / "mau" / "cai-men"
@@ -39,6 +40,12 @@ class T(unittest.TestCase):
     def test_chua_cham_thi_khong_xuat(s):
         s.d["da_them_gian_hang"] = True; s.phim()
         with s.assertRaises(doc_kb.LoiKichBan): vui.main(["xuat", str(s.tm)])
+
+    def test_phim_moi_can_khoa(s):
+        moi = Path(s.o.name) / "moi"
+        with mock.patch("san_pham.doc_khoa", return_value=None), s.assertRaises(doc_kb.LoiKichBan): vui.main(["moi", str(moi)])
+        s.assertFalse(moi.exists())
+        with mock.patch("san_pham.doc_khoa", return_value="x"): s.assertEqual(vui.main(["moi", str(moi)]), 0)
 
     def test_cham_chua_ket_luan_thi_cong_dong(s):
         s.d["da_them_gian_hang"] = True; s.phim(); (s.tm / "cham" / "vong-1").mkdir(parents=True); (s.tm / "video_cam.mp4").write_bytes(b"x"); s.assertEqual(vui.main(["xuat", str(s.tm)]), 1)

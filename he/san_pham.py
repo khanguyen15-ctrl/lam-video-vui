@@ -1,4 +1,4 @@
-"""Kho sản phẩm để chọn làm video: lọc, xếp hạng, hồ sơ nghiên cứu, cổng link affiliate. Không cần khóa nào.
+"""Kho sản phẩm để chọn làm video: lọc, xếp hạng, hồ sơ nghiên cứu, cổng link affiliate.
 
   python san_pham.py xem [--nhom N] [--top 10]      bảng xếp theo số đã bán, bỏ món đã dùng hoặc đã loại
   python san_pham.py xem --de-xuat                  chỉ món đã thấy có hoa hồng: chỉ nhóm này được đưa chủ kênh chọn
@@ -8,8 +8,8 @@
   python san_pham.py affiliate <mã> [--link URL] [--hoa-hong 10] [--da-them]   ghi điều chủ kênh báo
   python san_pham.py dung <mã> <tên phim>           đánh dấu đã làm (chưa có link affiliate thì từ chối)
   python san_pham.py loai <mã> <lý do>              không đưa ra lại
-  python san_pham.py tim [--nhom N]                 TÙY CHỌN: tìm hàng loạt trên TikTok Shop qua ScrapeCreators,
-                                                    cần khóa ScrapeCreators (chủ kênh chạy dat_khoa.ps1)
+  python san_pham.py tim [--nhom N]                 tìm hàng loạt trên TikTok Shop qua ScrapeCreators
+Lệnh tim, y-tuong cần khóa ScrapeCreators của chủ kênh: chạy dat_khoa.ps1.
 Dữ liệu nằm ở thư mục san-pham cạnh he: cau_hinh.json (nhóm, từ khóa, mức lọc), kho.json, ho-so/.
 """
 import argparse, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
@@ -106,9 +106,14 @@ def doc_khoa():
     return m and m.group(1)
 
 
+def can_khoa():
+    k = doc_khoa()
+    if not k: raise LoiKho("chưa có khóa ScrapeCreators. Chủ kênh tự chạy dat_khoa.ps1 trong thư mục gói và dán khóa của mình")
+    return k
+
+
 def tim(tu_khoa):
-    khoa = doc_khoa()
-    if not khoa: raise LoiKho("chưa có khóa ScrapeCreators, chủ kênh chạy dat_khoa.ps1. Không bắt buộc: đọc món trên trình duyệt rồi dùng lệnh nap")
+    khoa = can_khoa()
     u = "https://api.scrapecreators.com/v1/tiktok/shop/search?" + urllib.parse.urlencode({"query": tu_khoa, "region": "VN"})
     with urllib.request.urlopen(urllib.request.Request(u, headers={"x-api-key": khoa}), timeout=90) as r: return doc_ket_qua_tim(json.loads(r.read().decode("utf-8")))
 
@@ -130,7 +135,7 @@ def y_tuong(ma, loai, hashtag, ngay):
     """Tìm video cùng loại bằng last30days, lưu ho-so/<mã>-tiktok.json. Chỉ để lấy ý, không nói gì về hoa hồng."""
     ma_skill = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude") / "skills" / "last30days" / "scripts" / "last30days.py"
     if not ma_skill.exists(): raise LoiKho("chưa có skill last30days, chạy lại cai_dat.ps1")
-    if not doc_khoa(): raise LoiKho("chưa có khóa ScrapeCreators, chủ kênh chạy dat_khoa.ps1. Bỏ qua bước này vẫn làm video được")
+    can_khoa()
     lenh = [sys.executable, "-X", "utf8", str(ma_skill), loai, "--search", "tiktok", "--quick", "--days", str(ngay), "--emit", "json"] + (["--tiktok-hashtags", hashtag.lstrip("#")] if hashtag else [])
     try: r = subprocess.run(lenh, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=240, stdin=subprocess.DEVNULL)
     except subprocess.TimeoutExpired: raise LoiKho("last30days chạy quá 4 phút")
