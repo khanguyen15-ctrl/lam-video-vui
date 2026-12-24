@@ -31,7 +31,7 @@ chủ kênh chốt 23/12/2026: **phải có link affiliate rồi mới làm vide
 
 ## Bước 1. Gom thông tin thật
 
-Lấy 4–6 ý có nguồn (từ kịch bản cũ hoặc brief). Không có nguồn thì tìm trước: tên và ảnh trên trang hàng cho tính năng sản phẩm; báo, trang chuyên ngành, cơ quan nhà nước cho cách dùng. Mỗi ý ghi một link. Đánh dấu một ý làm **điều nhân vật muốn hoặc sợ**. Ý đó phải trúng nỗi lo của người xem.
+Lấy 4–6 ý có nguồn từ hồ sơ `{{GOC}}\san-pham\ho-so\<mã>.md` (skill `tim-san-pham`), kịch bản cũ hoặc brief. Không có nguồn thì tìm trước: tên và ảnh trên trang hàng cho tính năng sản phẩm; báo, trang chuyên ngành, cơ quan nhà nước cho cách dùng. Mỗi ý ghi một link. Đánh dấu một ý làm **điều nhân vật muốn hoặc sợ**. Ý đó phải trúng nỗi lo của người xem.
 
 ## Bước 2. Ra 3 ý, chọn 1
 

@@ -11,7 +11,7 @@ Thư mục này làm video dọc 20–35 giây kiểu tiểu phẩm hóm hỉnh,
 ## Cách làm việc
 
 - Trả lời tiếng Việt có dấu, câu ngắn, kết luận trước.
-- Làm video thì gọi skill `lam-video-vui`; viết lời thì `viet-kich-ban-vui`; chấm hình thì giao agent `art-director`. Bài dài cho người khác đọc thì viết theo `humanizer`.
+- Tìm, chọn, nghiên cứu sản phẩm thì gọi skill `tim-san-pham`; làm video thì `lam-video-vui`; viết lời thì `viet-kich-ban-vui`; chấm hình thì giao agent `art-director`. Bài dài cho người khác đọc thì viết theo `humanizer`.
 - **Phải có link affiliate rồi mới làm video.** Link sản phẩm thường không tính.
 - Ba chỗ dừng chờ duyệt: lời, khung hình, bản cuối. Chưa duyệt thì không đi tiếp, không tiêu tín dụng.
 - Không bịa tính năng, số bán, nhận xét của khách. Thiếu thì hỏi hoặc bỏ. Không giá, không "tốt nhất", không nhận đã mua hay đã dùng.
@@ -22,4 +22,4 @@ Thư mục này làm video dọc 20–35 giây kiểu tiểu phẩm hóm hỉnh,
 
 ## Thư mục
 
-`he/` máy dựng, không sửa khi làm phim · `he/mau/cai-men/` phim mẫu đã duyệt · `phim/` mỗi phim một thư mục `<ngày>-<tên>` · `so-tay/` giọng, cách vẽ, sổ học · `he/kiem_may.py` khám máy
+`he/` máy dựng, không sửa khi làm phim · `he/mau/cai-men/` phim mẫu đã duyệt · `phim/` mỗi phim một thư mục `<ngày>-<tên>` · `so-tay/` giọng, cách vẽ, sổ học · `san-pham/` kho sản phẩm, mức lọc, hồ sơ từng món · `he/kiem_may.py` khám máy

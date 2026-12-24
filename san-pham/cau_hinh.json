@@ -1,0 +1,55 @@
+{
+ "toi_thieu_da_ban": 50,
+ "diem_toi_thieu": 4.3,
+ "gia_tu": 25000,
+ "gia_den": 500000,
+ "loai_bo_tu": [
+  "thực phẩm chức năng",
+  "viên uống",
+  "thuốc",
+  "collagen",
+  "giảm cân",
+  "trị",
+  "chữa",
+  "vitamin",
+  "men vi sinh",
+  "sữa",
+  "dao",
+  "kiếm",
+  "bật lửa"
+ ],
+ "ten_nhom": {
+  "C": "Cây cảnh",
+  "N": "Nhà cửa, bếp",
+  "S": "Đồ tập, ngồi êm lưng"
+ },
+ "nhom": {
+  "C": [
+   "cây phong thủy để bàn",
+   "cây tùng bồng lai",
+   "cây kim tiền",
+   "chậu cây để bàn",
+   "đất trồng cây cảnh",
+   "phân bón cây cảnh",
+   "bình tưới cây",
+   "kệ để cây",
+   "cây trang trí tết"
+  ],
+  "N": [
+   "cây lau nhà tự vắt",
+   "chai xịt tẩy đa năng",
+   "hộp đựng đồ",
+   "kệ để đồ nhà bếp",
+   "khăn lau đa năng",
+   "găng tay cao su rửa chén",
+   "túi hút chân không",
+   "chổi quét nhà"
+  ],
+  "S": [
+   "gối tựa lưng",
+   "đệm lót ghế văn phòng",
+   "vòng lắc eo",
+   "thảm tập yoga"
+  ]
+ }
+}

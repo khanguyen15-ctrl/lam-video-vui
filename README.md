@@ -2,6 +2,20 @@
 
 Gói này cài cho Claude Code trên máy Windows khác cách làm video vui kiểu "cái mền bị đuổi khỏi tủ". Phim mẫu đã duyệt: [BAN-DUYET.mp4](he/mau/cai-men/BAN-DUYET.mp4).
 
+## Quy trình
+
+| Bước | Làm gì | Ai quyết |
+|---|---|---|
+| 1. Ngách | Xem nhu cầu, mùa, rủi ro, chọn nhóm hàng | Chủ kênh chốt |
+| 2. Tìm sản phẩm | Gom món bán chạy, lọc, đưa 2–4 món kèm ý chuyện | Chủ kênh chọn |
+| 3. Link affiliate | Kiểm hoa hồng, lấy link. Chưa có link thì dừng | Chủ kênh lấy |
+| 4. Hồ sơ | Điểm mạnh có bằng chứng, nỗi lo người mua, cách dùng, câu không được nói | Claude |
+| 5. Lời và giọng | Tiểu phẩm 20–35 giây, bản nghe thử | **Duyệt 1** |
+| 6. Khung hình | Vẽ khung, báo số tín dụng | **Duyệt 2** |
+| 7. Clip, dựng, chấm hình | Bản câm phải đạt 80/100 mới ghép tiếng | Agent `art-director` |
+| 8. Bản cuối | Video, caption, chữ bìa | **Duyệt 3**, tự đăng |
+| 9. Đo | Xem, bấm, đơn, hoa hồng sau 3 và 7 ngày | Chủ kênh đọc số |
+
 ## Máy và tài khoản cần có
 
 | Cần | Để làm gì | Ai làm |
@@ -12,7 +26,7 @@ Gói này cài cho Claude Code trên máy Windows khác cách làm video vui ki�
 | Tài khoản Google có tín dụng Flow | Tạo clip. Phim mẫu 7–8 clip, 10 tín dụng một clip | Anh/chị đăng nhập |
 | Chrome và tiện ích Claude in Chrome | Để Claude thao tác trên Flow | Anh/chị cài, đăng nhập |
 | Tài khoản GitHub xem được repo này | Tải gói về | Anh/chị đăng nhập |
-| Link affiliate của chính kênh đó | Gắn vào video | Anh/chị lấy |
+| TikTok Affiliate hoặc Shopee Affiliate của kênh | Đọc hoa hồng, lấy link gắn vào video | Anh/chị đăng nhập, lấy link |
 
 Python, ffmpeg, Node, Codex CLI, giọng đọc, máy nghe, skill và agent do bộ cài lo.
 
@@ -30,13 +44,15 @@ Python, ffmpeg, Node, Codex CLI, giọng đọc, máy nghe, skill và agent do b
 
 3. Cài xong, đóng lại, mở Claude Code ở `C:\VideoVui` và nói:
 
-   > Làm video vui cho sản phẩm này: [dán link affiliate]
+   > Tìm giúp tôi 3 sản phẩm để làm video vui
+
+   Đã có sản phẩm thì nói: *Làm video vui cho sản phẩm này: [dán link affiliate và link sản phẩm]*
 
 Lần đầu tải khoảng 2–3 GB nên thời gian tùy mạng.
 
 ## Cập nhật khi repo có bản mới
 
-Tải lại (hoặc `git pull`), rồi bảo Claude: "Chạy lại cai_dat.ps1 để cập nhật". Phim đã làm, `CLAUDE.md` và `so-tay` ở `C:\VideoVui` được giữ nguyên. Vì vậy bài học mới trong `so-tay` của repo không tự chép sang; muốn lấy thì bảo Claude so hai bản rồi gộp.
+Tải lại (hoặc `git pull`), rồi bảo Claude: "Chạy lại cai_dat.ps1 để cập nhật". Phim đã làm, `CLAUDE.md`, `so-tay` và kho `san-pham` ở `C:\VideoVui` được giữ nguyên. Vì vậy bài học mới trong `so-tay` của repo không tự chép sang; muốn lấy thì bảo Claude so hai bản rồi gộp.
 
 ## Claude sẽ hỏi duyệt ba lần
 
@@ -45,5 +61,6 @@ Lời kèm bản nghe thử, bảng khung hình kèm số tín dụng, rồi b�
 ## Gói này không có
 
 - Mật khẩu, khóa API, phiên đăng nhập. Máy mới đăng nhập bằng tài khoản của máy mới.
+- Khóa ScrapeCreators. Có khóa riêng thì tìm sản phẩm hàng loạt được, không có vẫn chạy bằng trình duyệt.
 - Lịch tự chạy hằng ngày. Quy trình này cần người duyệt ở ba chỗ.
 - Ảnh sản phẩm của shop trong phim mẫu.

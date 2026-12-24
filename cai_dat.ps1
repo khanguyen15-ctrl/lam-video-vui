@@ -32,6 +32,10 @@ New-Item -ItemType Directory -Force $Goc, "$Goc\phim" | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "Chép file lỗi (robocopy $LASTEXITCODE)" }
 if (-not (Test-Path "$Goc\so-tay")) { Copy-Item "$Goi\so-tay" "$Goc\so-tay" -Recurse } else { Write-Host "  giữ nguyên so-tay đang có (có thể đã ghi bài học mới)" }
 
+New-Item -ItemType Directory -Force "$Goc\san-pham" | Out-Null
+foreach ($f in Get-ChildItem "$Goi\san-pham" -File) { if (-not (Test-Path "$Goc\san-pham\$($f.Name)")) { Copy-Item $f.FullName "$Goc\san-pham" } }      # kho đang dùng thì giữ
+foreach ($f in Get-ChildItem "$Goi\so-tay" -File) { if (-not (Test-Path "$Goc\so-tay\$($f.Name)")) { Copy-Item $f.FullName "$Goc\so-tay"; Write-Host "  thêm so-tay\$($f.Name)" } }
+
 Write-Host "3/5 Thư viện Python"
 $Vpy = "$Goc\he\.venv\Scripts\python.exe"
 if (-not (Test-Path $Vpy)) { & $Py -m venv "$Goc\he\.venv"; if ($LASTEXITCODE) { throw "Không tạo được venv" } }
@@ -51,7 +55,7 @@ foreach ($d in Get-ChildItem "$Goi\claude\skills" -Directory) {
 }
 Copy-CoSaoLuu "$Goi\claude\agents\art-director.md" (Join-Path $NhaClaude "agents\art-director.md") "art-director.md"
 if (-not (Test-Path "$Goc\CLAUDE.md")) { Copy-Item "$Goi\claude\CLAUDE.md" "$Goc\CLAUDE.md" }
-$Sua = @("$Goc\CLAUDE.md", (Join-Path $NhaClaude "agents\art-director.md"), (Join-Path $NhaClaude "skills\lam-video-vui\SKILL.md"), (Join-Path $NhaClaude "skills\viet-kich-ban-vui\SKILL.md"))
+$Sua = @("$Goc\CLAUDE.md", (Join-Path $NhaClaude "agents\art-director.md"), (Join-Path $NhaClaude "skills\tim-san-pham\SKILL.md"), (Join-Path $NhaClaude "skills\lam-video-vui\SKILL.md"), (Join-Path $NhaClaude "skills\viet-kich-ban-vui\SKILL.md"))
 foreach ($f in $Sua) { $s = [IO.File]::ReadAllText($f, $Utf8); [IO.File]::WriteAllText($f, $s.Replace("{{GOC/}}", $Goc.Replace("\", "/")).Replace("{{GOC}}", $Goc), $Utf8) }
 if (Test-Path $Sao) { Write-Host "  bản cũ cùng tên đã cất ở $Sao" }
 
