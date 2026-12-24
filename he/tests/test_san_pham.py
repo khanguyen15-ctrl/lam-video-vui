@@ -47,6 +47,11 @@ class T(unittest.TestCase):
     def test_ho_so_khong_ghi_de(s):
         s.nap(mon(diem=None)); sp.main(["ho-so", s.ma]); f = s.g / "ho-so" / f"{s.ma}.md"; s.assertIn("chưa rõ", f.read_text(encoding="utf-8")); f.write_text("đã điền", encoding="utf-8"); sp.main(["ho-so", s.ma]); s.assertEqual(f.read_text(encoding="utf-8"), "đã điền")
 
+    def test_anh_hong_khong_dung(s):
+        s.nap(mon(anh="https://a.b/c.webp"))
+        with mock.patch.object(sp.urllib.request, "urlopen", side_effect=OSError): s.assertEqual(sp.main(["ho-so", s.ma]), 0)
+        s.assertFalse((s.g / "ho-so" / f"{s.ma}.jpg").exists())
+
     def test_tim_khong_co_khoa(s):
         with mock.patch.dict(os.environ): os.environ.pop("SCRAPECREATORS_API_KEY", None); s.assertEqual(sp.main(["tim"]), 1)
 

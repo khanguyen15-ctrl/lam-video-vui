@@ -40,7 +40,9 @@ Ghi món đọc được thành file JSON rồi `nap <file> --nhom <nhóm>`:
 [{"ten": "Tên đầy đủ trên trang", "link": "https://www.tiktok.com/shop/pdp/123…", "gia": 58500, "da_ban": 25370, "diem": 4.5, "shop": "Tên shop"}]
 ```
 
-Chỉ ghi số nhìn thấy trên trang. Dùng link sản phẩm thường: mở link `s.shopee.vn` hay `vt.tiktok.com` có thể tính là một lượt bấm. Gặp captcha hoặc bị chặn thì dừng ở trang đó, nhờ chủ kênh mở và dán nội dung; không tìm cách vượt.
+Chỉ ghi số nhìn thấy trên trang. Dùng link sản phẩm thường: mở link `s.shopee.vn` hay `vt.tiktok.com` có thể tính là một lượt bấm. Gặp captcha hoặc bị chặn thì dừng ở trang đó, không tìm cách vượt.
+
+**Trang TikTok Shop trên máy tính hay báo "The product is not currently available in your country or region".** Đó là trang web không mở, chưa phải món đã ngừng bán. Đừng thử lại nhiều lần. Làm theo thứ tự: tìm món trong kho theo mã ở cuối link, có thì lấy tên, shop và ảnh bằng `ho-so <mã>`; còn thiếu gì mới xin chủ kênh chụp trong app TikTok, nói rõ từng ảnh cần.
 
 Máy tự loại theo `cau_hinh.json`: bán dưới 50, điểm dưới 4,3, giá ngoài 25.000–500.000đ, thực phẩm chức năng, thuốc, hàng hứa chữa bệnh, dao, bật lửa. Đây là mức đang dùng, chủ kênh đổi được.
 
@@ -71,7 +73,7 @@ Món chủ kênh đưa thẳng mà chưa có trong kho: xin link sản phẩm th
 
 `ho-so <mã>` rồi điền đủ 8 mục, tối đa một trang:
 
-- **Trang hàng:** tên, ảnh, mô tả, cỡ, trong hộp có gì. Không đọc được trang thì chỉ dùng điều có trong tên và ảnh, xin chủ kênh dán mô tả. Không suy ra tính năng.
+- **Trang hàng:** xem ảnh `ho-so/<mã>.jpg` trước, rồi tên, ảnh, mô tả, cỡ, trong hộp có gì. Không đọc được trang thì chỉ dùng điều có trong tên và ảnh; đã đủ 2 điểm mạnh thì làm tiếp, thiếu mới xin chủ kênh chụp mô tả. Không suy ra tính năng.
 - **Đánh giá người mua:** đọc cả đánh giá xấu. Lấy nỗi lo và cách nói thật của họ. Tóm ý, không chép nguyên lời đánh giá lên video.
 - **Cách dùng:** nguồn chuyên ngành, trang hãng, cơ quan nhà nước. Các nguồn mâu thuẫn thì bỏ ý đó.
 - **Video cùng loại đang nhiều tương tác:** ghi cách mở đầu, không chép lời, không tải về dùng.

@@ -2,7 +2,7 @@
 
   python san_pham.py xem [--nhom N] [--top 10]      bảng xếp theo số đã bán, bỏ món đã dùng hoặc đã loại
   python san_pham.py nap <file.json> --nhom N       nhập món Claude đọc được trên trình duyệt
-  python san_pham.py ho-so <mã>                     tạo hồ sơ nghiên cứu để điền
+  python san_pham.py ho-so <mã>                     tạo hồ sơ nghiên cứu để điền, tải ảnh hàng nếu kho có
   python san_pham.py affiliate <mã> [--link URL] [--hoa-hong 10] [--da-them]   ghi điều chủ kênh báo
   python san_pham.py dung <mã> <tên phim>           đánh dấu đã làm (chưa có link affiliate thì từ chối)
   python san_pham.py loai <mã> <lý do>              không đưa ra lại
@@ -65,7 +65,7 @@ def them(k, ds, nhom, ch, loc=True):
         ly = hop_le(q, ch) if loc else ""
         if ly: bo.append((q["ten"][:50], ly)); continue
         cu = k["san_pham"].get(q["id"], {})
-        k["san_pham"][q["id"]] = {**cu, **q, "nhom": cu.get("nhom", nhom), "shop": p.get("shop") or cu.get("shop"), "link": p["link"].split("?")[0], "doc_ngay": date.today().isoformat()}
+        k["san_pham"][q["id"]] = {**cu, **q, "nhom": cu.get("nhom", nhom), "shop": p.get("shop") or cu.get("shop"), "anh": p.get("anh") or cu.get("anh"), "link": p["link"].split("?")[0], "doc_ngay": date.today().isoformat()}
         giu += 1
     k["lam_moi"] = date.today().isoformat(); return giu, bo
 
@@ -88,7 +88,7 @@ def doc_ket_qua_tim(r):
     for p in r.get("products") or []:
         g = p.get("product_price_info") or {}
         ra.append({"ten": p.get("title") or "", "gia": g.get("sale_price_decimal") or 0, "da_ban": (p.get("sold_info") or {}).get("sold_count") or 0, "diem": (p.get("rate_info") or {}).get("score"),
-                   "shop": (p.get("seller_info") or {}).get("shop_name"), "link": (p.get("seo_url") or {}).get("canonical_url") or f"https://www.tiktok.com/shop/pdp/{p['product_id']}"})
+                   "shop": (p.get("seller_info") or {}).get("shop_name"), "anh": ((p.get("image") or {}).get("url_list") or [None])[0], "link": (p.get("seo_url") or {}).get("canonical_url") or f"https://www.tiktok.com/shop/pdp/{p['product_id']}"})
     return ra
 
 
@@ -97,6 +97,19 @@ def tim(tu_khoa):
     if not khoa: raise LoiKho("chưa có SCRAPECREATORS_API_KEY. Không bắt buộc: đọc món trên trình duyệt rồi dùng lệnh nap")
     u = "https://api.scrapecreators.com/v1/tiktok/shop/search?" + urllib.parse.urlencode({"query": tu_khoa, "region": "VN"})
     with urllib.request.urlopen(urllib.request.Request(u, headers={"x-api-key": khoa}), timeout=90) as r: return doc_ket_qua_tim(json.loads(r.read().decode("utf-8")))
+
+
+def tai_anh(p):
+    """Ảnh hàng để Claude xem và làm mẫu khi vẽ. Link ảnh của sàn có thể hết hạn: hỏng thì báo, không dừng."""
+    f = GOC / "ho-so" / f"{p['id']}.jpg"
+    if f.exists(): return f
+    if not (p.get("anh") or "").startswith("https://"): return None
+    try:
+        import io
+        from PIL import Image
+        with urllib.request.urlopen(urllib.request.Request(p["anh"], headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r: Image.open(io.BytesIO(r.read(20_000_000))).convert("RGB").save(f, quality=95)
+        return f
+    except Exception: return None
 
 
 HO_SO = """# Hồ sơ: {ten}
@@ -155,7 +168,7 @@ def main(a=None):
         elif a.l == "ho-so":
             p = lay(k, a.ma); f = GOC / "ho-so" / f"{a.ma}.md"; f.parent.mkdir(exist_ok=True)
             if not f.exists(): f.write_text(HO_SO.format(**{**p, "shop": p.get("shop") or "chưa rõ", "diem": p["diem"] or "chưa có"}), encoding="utf-8")
-            print(f)
+            print(f); print(tai_anh(p) or "chưa có ảnh hàng: xin chủ kênh chụp từ app")
         elif a.l == "affiliate":
             p = lay(k, a.ma)
             if a.link:
